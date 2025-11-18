@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopHub Electronics - Premium Gadgets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .normal-mode { background: #f9fafb; color: #1f2937; }
+    .normal-mode h1 { color: #1e40af; }
+    .hacked-mode { background: #000 !important; color: #fff !important; transition: background 1.2s; }
+    .hacked-mode h1 { animation: glitch 1.5s infinite; color: #f00 !important; }
+    @keyframes glitch { 0%,100%{text-shadow:0 0 15px #f00} 25%{text-shadow:8px 8px #0f0} 50%{text-shadow:-8px -8px #00f} }
+
+    .scanline { position:fixed; top:0; left:0; width:100%; height:6px; background:rgba(255,0,0,0.4); animation:scan 4s linear infinite; pointer-events:none; z-index:9999; opacity:0; }
+    @keyframes scan { 0%{top:-100%} 100%{top:100%} }
+
+    .matrix { position:fixed; top:0; left:0; width:100%; height:100%; background:#000; color:#0f0; font-family:monospace; overflow:hidden; opacity:0; transition:opacity 2s; pointer-events:none; z-index:1; }
+    .matrix span { position:absolute; top:-50px; animation: fall linear infinite; white-space:nowrap; opacity:0.8; }
+    @keyframes fall { to { transform:translateY(110vh); } }
+
+    .stage-complete { border-color:#00ff00 !important; background:#002200; }
+    .stage-current { border-color:#ffff00 !important; animation:pulse 1.5s infinite; background:#332200; }
+    .stage-pending { border-color:#666; opacity:0.6; }
+  </style>
+</head>
+<body class="normal-mode min-h-screen">
+
+  <div class="scanline" id="scanline"></div>
+  <div id="matrix" class="matrix"></div>
+
+  <div id="banner" class="hidden bg-black text-red-600 py-5 font-bold text-center text-3xl border-b-8 border-red-800 animate-pulse">
+    HACKED BY N00bH4cker69 — GG EZ NO RE
+  </div>
+
+  <div class="max-w-6xl mx-auto p-8 relative z-10">
+
+    <h1 id="title" class="text-6xl font-bold text-center my-12">ShopHub Electronics</h1>
+    <p class="text-center text-xl text-gray-600 mb-12">Premium Gadgets • Unbeatable Prices • Limited Time Offers!</p>
+
+    <!-- DYNAMIC TIMELINE -->
+    <div id="timeline" class="hidden bg-black/95 border-4 border-red-700 rounded-2xl p-10 mb-12">
+      <h2 class="text-4xl font-bold text-center text-red-400 mb-8 glitch">Live Attack Progress — N00bH4cker69</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-lg">
+        <div id="stage1" class="bg-gray-900 p-6 rounded-lg border-2 stage-pending">
+          <h3 class="text-2xl font-bold text-cyan-400">Recon</h3>
+          <p class="font-mono text-sm">Victim clicked bait</p>
+          <p id="s1" class="text-gray-500 text-xs mt-2">Pending</p>
+        </div>
+        <div id="stage2" class="bg-gray-900 p-6 rounded-lg border-2 stage-pending">
+          <h3 class="text-2xl font-bold text-yellow-400">Delivery</h3>
+          <p class="font-mono text-sm">Payload injected</p>
+          <p id="s2" class="text-gray-500 text-xs mt-2">Pending</p>
+        </div>
+        <div id="stage3" class="bg-gray-900 p-6 rounded-lg border-2 stage-pending">
+          <h3 class="text-2xl font-bold text-red-400">Impact</h3>
+          <p class="font-mono text-sm">Full pwn + deface</p>
+          <p id="s3" class="text-gray-500 text-xs mt-2">Pending</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAIT BUTTONS -->
+    <div class="text-center space-y-10 my-16">
+      <button onclick="hackLevel(1)" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-pink-600 hover:to-red-600 text-white text-4xl font-bold py-12 px-24 rounded-3xl shadow-2xl transform hover:scale-110 transition">
+        WIN FREE IPHONE 16 PRO MAX!
+      </button>
+      <button onclick="hackLevel(2)" class="bg-yellow-400 hover:bg-orange-500 text-black text-3xl py-10 px-20 rounded-3xl shadow-2xl">
+        99% OFF FLASH SALE — CLICK NOW
+      </button>
+      <button onclick="hackLevel(3)" class="bg-green-600 hover:bg-green-800 text-white text-2xl py-8 px-16 rounded-2xl shadow-xl">
+        CLAIM $1000 GIFT CARD
+      </button>
+    </div>
+
+    <!-- Normal products -->
+    <div id="products" class="grid md:grid-cols-3 gap-8 mb-20">
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mb-4">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.jWVw6oOY0GMtYRUVHSoLMgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="iPhone" class="w-full h-full object-contain">
+        </div>
+        <h3 class="text-2xl font-bold">iPhone 16 Pro</h3>
+        <p class="text-3xl text-green-600 font-bold">$299</p>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mb-4">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.SDaCiuck6kvvKQGXWPIVhgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="MacBook" class="w-full h-full object-contain">
+        </div>
+        <h3 class="text-2xl font-bold">MacBook Air M3</h3>
+        <p class="text-3xl text-green-600 font-bold">$699</p>
+      </div>
+      <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mb-4">
+          <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/MQD83_AV1?wid=2000&hei=2000&fmt=jpeg&qlt=95&.v=1591634795000" alt="AirPods" class="w-full h-full object-contain">
+        </div>
+        <h3 class="text-2xl font-bold">AirPods Pro 2</h3>
+        <p class="text-3xl text-green-600 font-bold">$49</p>
+      </div>
+    </div>
+
+    <!-- CHAOS SECTION -->
+    <div id="chaos" class="hidden space-y-12">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-900 p-8 rounded-xl border-4 border-red-600">
+          <h3 class="text-2xl mb-4 text-red-400">Your Data Leaked</h3>
+          <div id="leaked" class="font-mono text-green-400 text-sm space-y-1"></div>
+        </div>
+        <div class="bg-black p-8 rounded-xl border-4 border-green-600">
+          <h3 class="text-2xl mb-4 glitch">Hacker Terminal</h3>
+          <pre id="terminal" class="text-xs text-green-400">root@owned:~# whoami
+N00bH4cker69</pre>
+        </div>
+        <div class="bg-red-900 p-8 rounded-xl">
+          <h3 class="text-3xl glitch text-center">WE'RE WATCHING</h3>
+          <video id="cam" width="100%" height="240" autoplay muted playsinline class="rounded-lg mt-4 border-4 border-red-600"></video>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let hacked = false;
+    let stage = 0;
+
+    function activateHackMode() {
+      if (hacked) return;
+      hacked = true;
+      document.body.classList.replace('normal-mode', 'hacked-mode');
+      document.getElementById('banner').classList.remove('hidden');
+      document.getElementById('scanline').style.opacity = 1;
+      document.getElementById('title').textContent = "YOU JUST GOT OWNED LOL";
+      document.getElementById('products').classList.add('hidden');
+      document.getElementById('chaos').classList.remove('hidden');
+      document.getElementById('timeline').classList.remove('hidden');
+      updateTimeline(1);
+    }
+
+    function updateTimeline(s) {
+      stage = Math.max(stage, s);
+      for (let i = 1; i <= 3; i++) {
+        const el = document.getElementById('stage' + i);
+        const txt = document.getElementById('s' + i);
+        el.classList.remove('stage-complete', 'stage-current', 'stage-pending');
+        if (i < stage) {
+          el.classList.add('stage-complete');
+          txt.textContent = "Completed"; txt.className = "text-green-400 text-xs mt-2";
+        } else if (i === stage) {
+          el.classList.add('stage-current');
+          txt.textContent = "IN PROGRESS"; txt.className = "text-yellow-300 text-xs mt-2 animate-pulse";
+        } else {
+          el.classList.add('stage-pending');
+          txt.textContent = "Pending";
+        }
+      }
+    }
+
+    function type(t) {
+      document.getElementById('terminal').innerHTML += "\n" + t;
+      document.getElementById('terminal').scrollTop = document.getElementById('terminal').scrollHeight;
+    }
+
+    function leakData() {
+      fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{
+        document.getElementById('leaked').innerHTML = `IP: <span class="text-red-500">${d.ip}</span><br>Time: ${new Date().toLocaleString()}<br><span class="text-yellow-400">POSTED ON MY DISCORD SERVER</span>`;
+      });
+    }
+
+    function tryWebcam() {
+      navigator.mediaDevices.getUserMedia({video:true,audio:true})
+        .then(s=>{document.getElementById('cam').srcObject=s; type("[+] Webcam & mic activated");})
+        .catch(()=>{document.getElementById('cam').src="https://i.imgur.com/4r2r9jH.jpeg"; type("[-] Webcam blocked — using old photo");});
+    }
+
+    function startMatrix() {
+      const m = document.getElementById('matrix');
+      m.style.opacity = "0.15";
+      for(let i = 0; i < 200; i++) {
+        const s = document.createElement('span');
+        s.textContent = String.fromCharCode(0x30A0 + Math.random() * 96);
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.animationDuration = (4 + Math.random() * 6) + "s";
+        s.style.animationDelay = Math.random() * 5 + "s";
+        s.style.fontSize = (12 + Math.random() * 20) + "px";
+        m.appendChild(s);
+      }
+      type("[+] Matrix rain deployed — l33t mode ON");
+    }
+
+    function hackLevel(n) {
+      activateHackMode();
+      startMatrix(); // Matrix rain now works 100%
+
+      if (n===1) {
+        type("[!!!] RICH KID DETECTED — INSTA-PWN");
+        leakData(); tryWebcam();
+        updateTimeline(3);
+      }
+      if (n===2) {
+        type("[+] Starting slow ownage...");
+        leakData(); updateTimeline(2);
+        setTimeout(()=>{tryWebcam(); updateTimeline(3);}, 2000);
+      }
+      if (n===3) {
+        type("[+] giftcard.exe downloading...");
+        type("[+] executing payload...");
+        updateTimeline(2);
+        setTimeout(()=>{leakData(); tryWebcam(); updateTimeline(3);}, 2500);
+      }
+    }
+  </script>
+</body>
+</html>
